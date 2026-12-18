@@ -25,18 +25,17 @@ class Server:
         i=m.get("id"); method=m["method"]
         if "id" not in m:return None
         if type(i) not in (int,str):return err(None,-32600,"Invalid request")
-        if method not in ("server/discover","resources/list","resources/read","tools/list","tools/call","ping"):return err(i,-32601,"Method not found")
+        if method not in ("server/discover","resources/list","resources/read","tools/list","tools/call"):return err(i,-32601,"Method not found")
         params=m.get("params",{})
         if not isinstance(params,dict):return err(i,-32602,"Invalid params")
         meta=params.get("_meta")
         if not isinstance(meta,dict) or not isinstance(meta.get(P+"clientCapabilities"),dict) or not isinstance(meta.get(P+"protocolVersion"),str):return err(i,-32602,"Invalid params")
-        if meta[P+"protocolVersion"]!=VERSION:return err(i,-32022,"Unsupported protocol version",{"supported":[VERSION]})
+        if meta[P+"protocolVersion"]!=VERSION:return err(i,-32022,"Unsupported protocol version",{"supported":[VERSION],"requested":meta[P+"protocolVersion"] if len(meta[P+"protocolVersion"])<=32 else "invalid"})
         expected={"resources/read":{"uri"},"tools/call":{"name","arguments"}}.get(method,set())
         if set(params)-{"_meta"}!=expected:return err(i,-32602,"Invalid params")
         try:
             if cancelled():return None
             if method=="server/discover":result={"supportedVersions":[VERSION],"serverInfo":INFO,"capabilities":CAPS}
-            elif method=="ping":result={}
             elif method=="resources/list":result={"resources":[{"uri":u,"name":u.rsplit("/",2)[-2],"mimeType":"application/json"} for u in sorted(self.resources)]}
             elif method=="tools/list":result={"tools":[{"name":"graph.query","description":"Read-only pinned graph query","inputSchema":self.producer.spec_schema,"outputSchema":self.producer.result_schema,"annotations":{"readOnlyHint":True,"destructiveHint":False,"openWorldHint":False}}]}
             elif method=="resources/read":
@@ -68,6 +67,8 @@ def serve(server,source,sink):
             out=server.handle(raw,deadline=time.monotonic()+2,cancelled=event.is_set)
             with lock:
                 if not event.is_set():emit(out)
+        except OSError:
+            pass
         finally:
             with lock:active.pop(i,None)
     while True:
