@@ -1,0 +1,32 @@
+name: Mission 11 local candidate
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/knowledge-graph
+          ref: 22f3962e16039a17c5322560944c7ac31519da9d
+          path: pinned-kg
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: AZWORXSCIENCE/agents
+          ref: 41d9b8170703e8fb27bbcccfcacbe9473e2d0344
+          path: pinned-agents
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check -r candidate/mission11/requirements.txt
+      - run: python3 -B -m unittest discover -s candidate/mission11 -v
+        env:
+          KG_ROOT: ${{ github.workspace }}/pinned-kg/candidate/mission10
+          AGENTS_ROOT: ${{ github.workspace }}/pinned-agents/candidate/mission10
