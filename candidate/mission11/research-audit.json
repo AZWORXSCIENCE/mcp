@@ -1,0 +1,32 @@
+{
+  "mission": 11,
+  "lane": "mcp",
+  "archive_sha256": "a4feb32c890af22b43f599067dc36b8d949dc8d908eecd8042e2c3603d75cbf2",
+  "root_files": 9,
+  "checksums": {
+    "RESEARCH_REPORT.md": true,
+    "REUSE_MATRIX.json": true,
+    "CONTRACT_PROPOSAL.json": true,
+    "ACCEPTANCE_CASES.json": true,
+    "RISK_REGISTER.md": true,
+    "SOURCE_REGISTRY.json": true,
+    "REFERENCES.bib": true,
+    "IMPLEMENTATION_HANDOFF.md": true
+  },
+  "strict_json": true,
+  "bibliography_key_parity": true,
+  "source_registry_count": 74,
+  "proposed_schema_syntax_checks": 3,
+  "local_test_methods_passed": 16,
+  "local_test_failures": 0,
+  "formal_acceptance_status": "PARTIAL",
+  "outstanding": [
+    "independent complete acceptance evidence",
+    "bounded pilot security review",
+    "CI and exact merge verification",
+    "official MCP SDK 2026-07-28 client conformance probe (installed SDK 1.29.0)"
+  ],
+  "scientific_review": "PENDING",
+  "rights_review": "DEFERRED",
+  "license": "NOASSERTION"
+}
