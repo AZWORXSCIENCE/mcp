@@ -30,3 +30,8 @@ jobs:
         env:
           KG_ROOT: ${{ github.workspace }}/pinned-kg/candidate/mission10
           AGENTS_ROOT: ${{ github.workspace }}/pinned-agents/candidate/mission10
+      - run: python3 -m pip install --disable-pip-version-check mcp==2.3.0
+      - run: python3 -B candidate/mission11/sdk_probe.py
+        env:
+          KG_ROOT: ${{ github.workspace }}/pinned-kg/candidate/mission10
+          AGENTS_ROOT: ${{ github.workspace }}/pinned-agents/candidate/mission10
