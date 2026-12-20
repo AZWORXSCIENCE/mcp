@@ -1,0 +1,16 @@
+{
+  "classification": "SYNTHETIC_TEST_RUN",
+  "contract_id": "agents.run-record.v0.1",
+  "license": "NOASSERTION",
+  "plan_digest": "372b879d030af7a19a67692c64bacfc323f91c7512eadd834ca251b508f5c10f",
+  "producer_statuses": [
+    "FAIL",
+    "FAILED_CORRECTNESS_GATE"
+  ],
+  "record_digest": "f7659f5a5995884a92d4f8a1c2e422898329001c04c6b298d62fc4b96210fe07",
+  "run_id": "run.synthetic.372b879d030af7a1",
+  "schema_version": "0.1.0",
+  "source_revision": "41d9b8170703e8fb27bbcccfcacbe9473e2d0344",
+  "status": "COMPLETED",
+  "validation_level": "L0"
+}
